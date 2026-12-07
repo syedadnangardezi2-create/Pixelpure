@@ -1,11 +1,19 @@
 const express = require('express');
 const multer = require('multer');
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
 const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const app = express();
-const PORT = 3000;
-if (!fs.existsSync('uploads')) fs.mkdirSync('uploads');
-const upload = multer({ dest: 'uploads/' });
+const PORT = process.env.PORT || 3000;
+
+// Vercel's filesystem is read-only except for the OS temp directory.
+const UPLOAD_DIR = process.env.VERCEL ? path.join(os.tmpdir(), 'uploads') : path.join(__dirname, 'uploads');
+if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+const upload = multer({ dest: UPLOAD_DIR });
+
+const ALLOWED_RESOLUTIONS = new Set(['640:360', '1280:720', '1920:1080', '3840:2160']);
+const ALLOWED_FPS = new Set(['30', '60', '120']);
 
 app.get('/', (req, res) => {
   res.send(`
@@ -41,16 +49,36 @@ app.get('/', (req, res) => {
 });
 
 app.post('/upload', upload.single('video'), (req, res) => {
-  const input = req.file.path;
+  if (!req.file) return res.status(400).send('No video uploaded.');
   const resVal = req.body.resolution || '3840:2160';
   const fpsVal = req.body.fps || '120';
-  const output = `uploads/pixelpure-${Date.now()}.mp4`;
-  const cmd = `ffmpeg -i "${input}" -vf "scale=${resVal}:flags=lanczos,fps=${fpsVal}" -c:v libx264 -crf 18 -preset veryfast -c:a aac "${output}" -y`;
-  exec(cmd, (err) => {
-    if (err) return res.send('Error: ' + err.message);
-    res.send(`Done! <a href="/${output}" download>Download</a> <br><a href="https://www.tiktok.com/upload" target="_blank">Upload to TikTok</a>`);
+  if (!ALLOWED_RESOLUTIONS.has(resVal) || !ALLOWED_FPS.has(fpsVal)) {
+    fs.unlink(req.file.path, () => {});
+    return res.status(400).send('Invalid resolution or FPS.');
+  }
+  const input = req.file.path;
+  const outputName = `pixelpure-${Date.now()}.mp4`;
+  const output = path.join(UPLOAD_DIR, outputName);
+  const args = [
+    '-i', input,
+    '-vf', `scale=${resVal}:flags=lanczos,fps=${fpsVal}`,
+    '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast',
+    '-c:a', 'aac', output, '-y',
+  ];
+  execFile('ffmpeg', args, (err) => {
+    fs.unlink(input, () => {});
+    if (err) {
+      console.error('ffmpeg failed:', err.message);
+      return res.status(500).send('Error: video processing failed.');
+    }
+    res.send(`Done! <a href="/uploads/${outputName}" download>Download</a> <br><a href="https://www.tiktok.com/upload" target="_blank">Upload to TikTok</a>`);
   });
 });
 
-app.use('/uploads', express.static('uploads'));
-app.listen(PORT, () => console.log(`PixelPure running on port ${PORT}`));
+app.use('/uploads', express.static(UPLOAD_DIR));
+
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`PixelPure running on port ${PORT}`));
+}
+
+module.exports = app;
