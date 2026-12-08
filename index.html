@@ -1,0 +1,54 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelPure - Upload Pure 4K</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family: 'Segoe UI', sans-serif;}
+body{background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; color:#fff;}
+.card{background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:30px; max-width:500px; width:100%; box-shadow: 0 20px 60px rgba(0,0,0,0.5);}
+.logo{text-align:center; margin-bottom:20px;}
+.logo h1{font-size:28px; letter-spacing:2px; background: linear-gradient(90deg, #00d4ff, #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+.logo p{font-size:12px; letter-spacing:3px; color:#aaa; margin-top:5px;}
+.badge{display:inline-block; background: linear-gradient(90deg, #00d4ff, #a855f7); padding:6px 14px; border-radius:20px; font-size:11px; font-weight:bold; margin:15px 0;}
+.info{display:flex; justify-content:space-between; background: rgba(255,255,255,0.05); padding:12px 15px; border-radius:12px; margin:15px 0; font-size:13px;}
+.upload-area{border:2px dashed rgba(255,255,255,0.2); border-radius:15px; padding:30px 20px; text-align:center; margin:20px 0; transition:0.3s; cursor:pointer;}
+.upload-area:hover{border-color:#00d4ff; background: rgba(0,212,255,0.05);}
+.btn{width:100%; padding:14px; border:none; border-radius:12px; font-weight:bold; font-size:15px; cursor:pointer; margin-top:10px; transition:0.3s;}
+.btn-primary{background: linear-gradient(90deg, #00d4ff, #a855f7); color:#fff;}
+.btn-primary:hover{opacity:0.9; transform: translateY(-2px);}
+.btn-dark{background:#000; color:#fff; border:1px solid #333;}
+input[type="text"]{width:100%; padding:12px 15px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color:#fff; margin-top:10px; outline:none;}
+input::placeholder{color:#888;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <h1>PIXELPURE</h1>
+    <p>ENGINE V2</p>
+    <div class="badge">UPLOAD UP TO 4K 120 FPS — Bypass compression</div>
+  </div>
+
+  <div class="info">
+    <span>Resolution: 3840x2160 (4K)</span>
+    <span>FPS: 120</span>
+  </div>
+
+  <div class="upload-area" onclick="document.getElementById('file').click()">
+    <p style="font-size:30px;">📤</p>
+    <p>Choose file ya yahan drag karein</p>
+    <small style="color:#888;">MP4, MOV up to 4K 120FPS</small>
+    <input type="file" id="file" hidden>
+  </div>
+
+  <button class="btn btn-primary">Optimize & Upload</button>
+  
+  <input type="text" placeholder="https://www.tiktok.com/@yourusername">
+  
+  <button class="btn btn-dark">Upload to TikTok</button>
+</div>
+</body>
+</html>
