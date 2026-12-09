@@ -65,18 +65,23 @@ document.addEventListener('DOMContentLoaded', function(){
   const btn=document.querySelector('.btn-primary');
   const res=document.getElementById('resolution');
   if(btn && fileInput){
-    btn.addEventListener('click', function(){
-      if(!fileInput.files.length){
-        alert('Pehle video select karo');
-        return;
-      }
-      const sel=res ? res.value : '4K-120FPS';
-      btn.innerText='Uploading...';
-      btn.disabled=true;
-      setTimeout(function(){
-        // alert(fileInput.files[0].name + ' ko ' + sel + ' pe optimize kiya ja raha hai... (demo) // hataya');
-        btn.innerText='Optimize & Upload';
-        btn.disabled=false;
+    btn.addEventListener('click', async function() {
+  if (!fileInput.files.length) { alert('Pehle video select karo'); return; }
+  btn.innerText = 'Uploading...';
+  btn.disabled = true;
+  const formData = new FormData();
+  formData.append('file', fileInput.files[0]);
+  try {
+    const res = await fetch('/api/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (data.url) {
+      input.value = data.url;
+      alert('Upload ho gaya!');
+    } else { alert('Upload fail: ' + (data.error || 'unknown')); }
+  } catch(e) { alert('Error: ' + e.message); }
+  btn.innerText = 'Optimize & Upload';
+  btn.disabled = false;
+});
       },800);
     });
   }
