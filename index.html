@@ -33,8 +33,14 @@ input::placeholder{color:#888;}
   </div>
 
   <div class="info">
-    <span>Resolution: 3840x2160 (4K)</span>
-    <span>FPS: 120</span>
+    <select id="resolution">
+  <option>HD 720p - 60FPS</option>
+  <option>Full HD 1080p - 60FPS</option>
+  <option>Full HD 1080p - 120FPS</option>
+  <option>4K - 30FPS</option>
+  <option>4K - 60FPS</option>
+  <option>4K - 120FPS</option>
+</select>
   </div>
 
   <div class="upload-area" onclick="document.getElementById('file').click()">
@@ -52,3 +58,5 @@ input::placeholder{color:#888;}
 </div>
 </body>
 </html>
+<input type="file" id="file" hidden accept="video/*">
+
