@@ -60,31 +60,28 @@ input::placeholder{color:#888;}
 
 
 <script>
-document.addEventListener('DOMContentLoaded', function(){
-  const fileInput=document.getElementById('file');
-  const btn=document.querySelector('.btn-primary');
-  const res=document.getElementById('resolution');
+document.addEventListener('DOMContentLoaded', () => {
+  const fileInput = document.getElementById('fileInput');
+  const btn = document.querySelector('.btn');
+  const res = document.getElementById('res');
   if(btn && fileInput){
-    btn.addEventListener('click', async function() {
-  if (!fileInput.files.length) { alert('Pehle video select karo'); return; }
-  btn.innerText = 'Uploading...';
-  btn.disabled = true;
-  const formData = new FormData();
-  formData.append('file', fileInput.files[0]);
-  try {
-    const res = await fetch('/api/upload', { method: 'POST', body: formData });
-    const data = await res.json();
-    if (data.url) {
-      input.value = data.url;
-      alert('Upload ho gaya!');
-    } else { alert('Upload fail: ' + (data.error || 'unknown')); }
-  } catch(e) { alert('Error: ' + e.message); }
-  btn.innerText = 'Optimize & Upload';
-  btn.disabled = false;
-});
-      },800);
+    btn.addEventListener('click', async () => {
+      if (!fileInput.files.length) { alert('Pehle video select karo'); return; }
+      btn.innerText = 'Uploading...';
+      btn.disabled = true;
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      try {
+        const response = await fetch('/api/upload', { method: 'POST', body: formData });
+        const data = await response.json();
+        if (data.url) {
+          res.value = data.url;
+          alert('Upload ho gaya!');
+        } else { alert('Upload fail: ' + (data.error || 'unknown')); }
+      } catch(e) { alert('Error: ' + e.message); }
+      btn.innerText = 'Optimize & Upload';
+      btn.disabled = false;
     });
   }
 });
 </script>
-</html>
