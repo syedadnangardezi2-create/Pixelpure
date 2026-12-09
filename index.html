@@ -47,7 +47,7 @@ input::placeholder{color:#888;}
     <p style="font-size:30px;">📤</p>
     <p>Choose file ya yahan drag karein</p>
     <small style="color:#888;">MP4, MOV up to 4K 120FPS</small>
-    <input type="file" id="file" hidden>
+    <input type="file" id="file" hidden accept="video/*">
   </div>
 
   <button class="btn btn-primary">Optimize & Upload</button>
@@ -56,5 +56,30 @@ input::placeholder{color:#888;}
   
   <button class="btn btn-dark">Upload to TikTok</button>
 </div>
-<input type="file" id="file" hidden accept="video/*">
 
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const fileInput=document.getElementById('file');
+  const btn=document.querySelector('.btn-primary');
+  const res=document.getElementById('resolution');
+  if(btn && fileInput){
+    btn.addEventListener('click', function(){
+      if(!fileInput.files.length){
+        alert('Pehle video select karo');
+        return;
+      }
+      const sel=res ? res.value : '4K-120FPS';
+      btn.innerText='Uploading...';
+      btn.disabled=true;
+      setTimeout(function(){
+        alert(fileInput.files[0].name + ' ko ' + sel + ' pe optimize kiya ja raha hai... (demo)');
+        btn.innerText='Optimize & Upload';
+        btn.disabled=false;
+      },800);
+    });
+  }
+});
+</script>
+</html>
