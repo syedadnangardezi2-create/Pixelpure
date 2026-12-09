@@ -56,7 +56,24 @@ input::placeholder{color:#888;}
   
   <button class="btn btn-dark">Upload to TikTok</button>
 </div>
-</body>
+```html
+<script>
+document.querySelector('.btn-primary').addEventListener('click', function(){
+  const fileInput = document.getElementById('file');
+  if(!fileInput.files.length){
+    alert('Pehle video select karein!');
+    fileInput.click();
+    return;
+  }
+  const file = fileInput.files[0];
+  const resolution = document.getElementById('resolution').value;
+  alert(file.name + ' ko ' + resolution + ' pe optimize kiya ja raha hai... (demo)');
+  // Yahan aapka asal upload / ffmpeg wala code ayega
+});
+document.getElementById('file').addEventListener('change', function(){
+  if(this.files.length) alert('File select ho gayi: ' + this.files[0].name);
+});
+</script></body>
 </html>
 <input type="file" id="file" hidden accept="video/*">
 
