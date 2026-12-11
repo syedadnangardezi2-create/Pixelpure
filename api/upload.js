@@ -1,5 +1,7 @@
-javascript
-import { v2 as cloudinary } from 'cloudinary';
+`import path from 'path';`
+`import { fileURLToPath } from 'url';`
+`const _filename = fileURLToPath(import.meta.url);`
+`const _dirname = path.dirname(_filename);
 import formidable from 'formidable';
 import fs from 'fs';
 
@@ -18,7 +20,7 @@ cloudinary.config({
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
-  }
+  }0
 
   const form = formidable({ maxFileSize: 100 * 1024 * 1024 });
 
