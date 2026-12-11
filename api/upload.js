@@ -1,7 +1,7 @@
-`import path from 'path';`
-`import { fileURLToPath } from 'url';`
-`const _filename = fileURLToPath(import.meta.url);`
-`const _dirname = path.dirname(_filename);
+import path from 'path';
+import { fileURLToPath } from 'url';
+const _filename = fileURLToPath(import.meta.url);
+const _dirname = path.dirname(_filename);
 import formidable from 'formidable';
 import fs from 'fs';
 
