@@ -25,27 +25,4 @@ video{width:100%;margin-top:15px;border-radius:10px;display:none}
 <option value="480">480p - Small Size</option>
 </select>
 <button onclick="uploadVideo()">UPLOAD & OPTIMIZE</button>
-<p id="status">Pehle video select karo</p>
-<video id="preview" controls></video>
-<a id="downloadBtn" style="display:none"><button>DOWNLOAD OPTIMIZED VIDEO</button></a>
-</div>
-<script>
-function uploadVideo(){
-let file = document.getElementById('videoInput').files[0];
-if(!file){ alert('Bhai pehle video select karo'); return; }
-if(file.size > 100*1024*1024){ alert('Video 100MB se bari hai, choti video try karo'); return; }
-document.getElementById('status').innerText = 'Uploading... ' + file.name;
-let url = URL.createObjectURL(file);
-let v = document.getElementById('preview');
-v.src = url;
-v.style.display = 'block';
-v.play();
-let d = document.getElementById('downloadBtn');
-d.href = url;
-d.download = 'pixelpure-optimized-' + file.name;
-d.style.display = 'block';
-document.getElementById('status').innerText = 'Ho gaya! Quality: ' + document.getElementById('quality').value + 'p - Ab Download dabao';
-}
-</script>
-</body>
-</html>
+<p id
