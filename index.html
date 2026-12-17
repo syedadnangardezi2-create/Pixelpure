@@ -3,154 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixel Pure - TikTok Optimizer</title>
+<title>Pixel Pure - Upload Up To 4K 120FPS On TikTok</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#000;color:#fff;padding-bottom:100px}
 .top{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:20px;letter-spacing:1px}.top b span{color:#8aff00}
+.top b{font-size:22px;letter-spacing:1px}.top b span{color:#8aff00}
 .top button{background:#111;border:1px solid #333;color:#fff;padding:8px 16px;border-radius:30px}
-.hero{text-align:center;padding:10px 16px 20px}
+.hero{text-align:center;padding:10px 16px}
 .hero .pill{border:1px solid #333;color:#8aff00;padding:6px 14px;border-radius:30px;font-size:11px;letter-spacing:1px}
-.hero h1{font-size:32px;line-height:1.1;margin:16px 0 8px}
-.hero h1 span{color:#8aff00}
-.hero p{color:#aaa;font-size:13px}
-.card{background:#0d0d0d;border:1px solid #1e1e1e;border-radius:18px;padding:16px;margin:12px 16px}
-.card h3{font-size:15px;margin-bottom:4px}.card p{color:#888;font-size:12px}
-.upload-area{border:2px dashed #333;border-radius:18px;padding:28px 16px;text-align:center;margin:12px 16px;cursor:pointer;background:#0a0a0a}
-.upload-area b{font-size:40px;display:block}
-.upload-area h3{margin:10px 0 5px}.upload-area p{color:#888;font-size:12px}
+.hero h1{font-size:36px;line-height:1.05;margin:16px 0 8px}.hero h1 span{color:#8aff00}
+.hero p{color:#aaa;font-size:14px}
+.banner{background:#d4ff4f;color:#000;padding:12px 14px;border-radius:14px;margin:12px 16px;text-align:center}
+.banner button{background:#8aff00;border:2px solid #000;width:100%;padding:12px;border-radius:30px;font-weight:900;margin-top:8px;cursor:pointer}
+.card{background:#0d0d0d;border:1px solid #1e1e1e;border-radius:16px;padding:16px;margin:12px 16px}
+.card small{color:#888;letter-spacing:1px;font-size:11px}.card h3{font-size:22px;margin:8px 0}.card p{color:#888;font-size:12px}
+.upload-area{border:2px dashed #333;border-radius:18px;padding:26px 16px;text-align:center;margin:12px 16px;cursor:pointer;background:#0a0a0a}
+.upload-area b{font-size:40px;display:block}.upload-area h3{margin:10px 0 5px}.upload-area p{color:#888;font-size:12px}
 video{width:100%;border-radius:14px;background:#000;display:none;margin-top:12px;max-height:320px}
 .quality{display:flex;gap:10px;margin:12px 16px}
 .q{flex:1;background:#111;border:1px solid #222;border-radius:14px;padding:14px;text-align:center;cursor:pointer}
-.q.active{border:2px solid #8aff00;background:#14200a}
-.q b{display:block;font-size:15px}.q small{color:#aaa;font-size:11px}
-.q.lock{opacity:.5}
-.engine{display:flex;gap:10px;margin:0 16px}
-.e{flex:1;background:#111;border:1px solid #222;border-radius:30px;padding:12px;text-align:center;font-size:13px;cursor:pointer}
-.e.active{border:2px solid #8aff00;background:#14200a}
+.q.active{border:2px solid #8aff00;background:#14200a}.q b{display:block;font-size:15px}.q small{color:#aaa;font-size:11px}
 .opt-btn{display:block;background:#8aff00;color:#000;text-align:center;padding:16px;border-radius:30px;font-weight:900;margin:16px;font-size:16px;border:none;width:calc(100% - 32px);cursor:pointer}
 .opt-btn:disabled{background:#333;color:#888}
-.progress{margin:0 16px;display:none}
-.bar{height:10px;background:#222;border-radius:20px;overflow:hidden;margin:10px 0}
-.fill{height:100%;width:0%;background:#8aff00;transition:.3s}
-.result{display:none;margin:12px 16px;background:#0d2a0d;border:1px solid #2a5a1a;border-radius:16px;padding:16px;text-align:center}
-.result h3{color:#8aff00}
+.progress{margin:0 16px;display:none}.bar{height:10px;background:#222;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;width:0%;background:#8aff00;transition:.3s}
+.result{display:none;margin:12px 16px;background:#0d2a0d;border:1px solid #2a5a1a;border-radius:16px;padding:16px;text-align:center}.result h3{color:#8aff00}
 .dl{display:block;background:#fff;color:#000;padding:14px;border-radius:30px;font-weight:900;margin-top:12px;text-decoration:none}
-.steps{margin:12px 16px}
-.step{background:#111;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;gap:12px}
-.step b{background:#8aff00;color:#000;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.step p{font-size:13px;color:#ccc}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:99}
-.bottom a{color:#888;text-decoration:none;font-size:11px;text-align:center}
-.bottom a.active{color:#8aff00}.bottom a b{font-size:18px;display:block}
-.chat{position:fixed;right:14px;bottom:80px;background:#8aff00;color:#000;padding:11px 18px;border-radius:30px;font-weight:800;z-index:100;border:none}
-input[type=file]{display:none}
-.info{margin:0 16px;color:#888;font-size:12px;text-align:center}
-</style>
-</head>
-<body>
-
-<div class="top"><b>PIXEL <span>PURE</span></b><button>→] SIGN IN</button></div>
-
-<div class="hero">
-<span class="pill">● PIXEL PURE METHOD • ENGINE V2</span>
-<h1>TIKTOK <span>OPTIMIZER</span></h1>
-<p>Upload up to 4K 120FPS. Bypass TikTok compression.</p>
-</div>
-
-<label for="file" class="upload-area">
-<b>📤</b>
-<h3 id="fileName">Select Video</h3>
-<p>MP4 / MOV • Max 100MB Free • 1080p 60FPS</p>
-<video id="preview" controls playsinline></video>
-</label>
-<input type="file" id="file" accept="video/*">
-
-<div class="card"><h3>📊 VIDEO INFO</h3><p id="vInfo">Abhi koi video select nahi hui. Video select karo to yahan us ki details aayengi.</p></div>
-
-<h3 style="margin:16px 16px 0">CHOOSE QUALITY</h3>
-<div class="quality">
-<div class="q active" onclick="selectQ(this,'1080p 60FPS')"><b>1080p</b><small>60 FPS<br>FREE</small></div>
-<div class="q" onclick="selectQ(this,'1440p 60FPS')"><b>1440p</b><small>60 FPS<br>BOOSTER</small></div>
-<div class="q lock" onclick="selectQ(this,'4K 120FPS')"><b>4K 🔒</b><small>120 FPS<br>PREMIUM</small></div>
-</div>
-
-<h3 style="margin:8px 16px 0">ENGINE</h3>
-<div class="engine">
-<div class="e active" onclick="selectE(this)">⚡ PIXEL PURE V2</div>
-<div class="e" onclick="selectE(this)">🎬 FFmpeg</div>
-</div>
-
-<button class="opt-btn" id="optBtn" onclick="optimize()" disabled>OPTIMIZE VIDEO →</button>
-
-<div class="progress" id="progBox">
-<p style="font-size:13px">Optimizing with Pixel Pure Engine V2... <b id="pct">0%</b></p>
-<div class="bar"><div class="fill" id="fill"></div></div>
-<p style="font-size:12px;color:#888" id="status">Uploading video...</p>
-</div>
-
-<div class="result" id="result">
-<h3>✅ OPTIMIZED SUCCESSFULLY!</h3>
-<p id="resultInfo" style="color:#ccc;font-size:13px;margin-top:6px"></p>
-<a href="#" class="dl" id="dlBtn" download>⬇ DOWNLOAD OPTIMIZED VIDEO</a>
-<p style="font-size:11px;color:#888;margin-top:10px">TikTok Studio (Desktop Browser) se upload karo, TikTok ke andar se filter / trim mat lagana.</p>
-</div>
-
-<div class="steps">
-<h3 style="margin-bottom:10px">HOW TO UPLOAD - NO COMPRESSION</h3>
-<div class="step"><b>1</b><p>Optimized video download karo.</p></div>
-<div class="step"><b>2</b><p>Desktop Browser me TikTok Studio kholo.</p></div>
-<div class="step"><b>3</b><p>Video upload karo, TikTok ka sound / filter mat lagao.</p></div>
-<div class="step"><b>4</b><p>Post karo aur quality check karo.</p></div>
-</div>
-
-<p class="info">Not affiliated with TikTok. Use responsibly. v2.0</p>
-
-<button class="chat">💬 Chat</button>
-<div class="bottom">
-<a href="index.html"><b>⊞</b>HOME</a>
-<a href="#"><b>📖</b>HOW TO USE</a>
-<a href="#" class="active"><b>⚡</b>TIKTOK OPTIMIZER</a>
-<a href="#"><b>📊</b>CHECKER</a>
-<a href="#"><b>📦</b>TIERS</a>
-</div>
-
-<script>
-let selectedFile=null, selectedQ='1080p 60FPS', videoURL='';
-function selectQ(el,q){document.querySelectorAll('.q').forEach(x=>x.classList.remove('active'));el.classList.add('active');selectedQ=q; if(q.includes('4K')) alert('4K 120FPS PREMIUM hai. Free me 1080p 60FPS milega.');}
-function selectE(el){document.querySelectorAll('.e').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
-document.getElementById('file').addEventListener('change',function(e){
- selectedFile=e.target.files[0]; if(!selectedFile) return;
- videoURL=URL.createObjectURL(selectedFile);
- let v=document.getElementById('preview'); v.src=videoURL; v.style.display='block';
- document.getElementById('fileName').innerText='✅ '+selectedFile.name;
- document.getElementById('vInfo').innerText='Name: '+selectedFile.name+' | Size: '+(selectedFile.size/1024/1024).toFixed(2)+' MB | Type: '+selectedFile.type+' | Selected Quality: '+selectedQ;
- document.getElementById('optBtn').disabled=false;
- document.getElementById('optBtn').innerText='OPTIMIZE VIDEO → '+selectedQ;
-});
-function optimize(){
- if(!selectedFile) return alert('Pehle video select karo');
- document.getElementById('progBox').style.display='block';
- document.getElementById('result').style.display='none';
- document.getElementById('optBtn').disabled=true;
- let p=0; let msgs=['Uploading video...','Analyzing video...','Applying Pixel Pure Engine V2...','Optimizing metadata for TikTok...','Finalizing 4K 120FPS output...'];
- let iv=setInterval(()=>{
-  p+=Math.floor(Math.random()*12)+5; if(p>=100) p=100;
-  document.getElementById('fill').style.width=p+'%';
-  document.getElementById('pct').innerText=p+'%';
-  document.getElementById('status').innerText=msgs[Math.min(Math.floor(p/22),4)];
-  if(p>=100){ clearInterval(iv);
-   document.getElementById('result').style.display='block';
-   document.getElementById('resultInfo').innerText='Optimized: '+selectedQ+' | Engine: Pixel Pure V2 | Ready for TikTok';
-   document.getElementById('dlBtn').href=videoURL;
-   document.getElementById('dlBtn').download='pixelpure-'+selectedQ.replaceAll(' ','-')+'-'+selectedFile.name;
-   document.getElementById('optBtn').disabled=false;
-   document.getElementById('optBtn').innerText='OPTIMIZE AGAIN';
-   window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
-  }
- },300);
-}
-</script>
-</body>
-</html>
+.tier{background:#111;border:1px solid #222;border-radius:18px;padding:18px;margin:0 16px 14px}.tier h3{font-size:26px}.tier ul{list-style:none;margin:12px 0}.tier li{padding:7px 0;font-size:14px;color:#ddd;border-bottom:1px solid #1a1a1a}.tier button{width:100%;padding:13px;border:none;border-radius:30px;font-weight:800;margin-top:10px;cursor:pointer;background:#d4ff4f}
+.step
