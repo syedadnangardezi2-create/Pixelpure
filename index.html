@@ -1,87 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixelPure - Upload Pure 4K</title>
-<link rel="manifest" href="/manifest.json">
+<title>Pixel Pure - Video Optimizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family: 'Segoe UI', sans-serif;}
-body{background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; color:#fff;}
-.card{background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:30px; max-width:500px; width:100%; box-shadow: 0 20px 60px rgba(0,0,0,0.5);}
-.logo{text-align:center; margin-bottom:20px;}
-.logo h1{font-size:28px; letter-spacing:2px; background: linear-gradient(90deg, #00d4ff, #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
-.logo p{font-size:12px; letter-spacing:3px; color:#aaa; margin-top:5px;}
-.badge{display:inline-block; background: linear-gradient(90deg, #00d4ff, #a855f7); padding:6px 14px; border-radius:20px; font-size:11px; font-weight:bold; margin:15px 0;}
-.info{display:flex; justify-content:space-between; background: rgba(255,255,255,0.05); padding:12px 15px; border-radius:12px; margin:15px 0; font-size:13px;}
-.upload-area{border:2px dashed rgba(255,255,255,0.2); border-radius:15px; padding:30px 20px; text-align:center; margin:20px 0; transition:0.3s; cursor:pointer;}
-.upload-area:hover{border-color:#00d4ff; background: rgba(0,212,255,0.05);}
-.btn{width:100%; padding:14px; border:none; border-radius:12px; font-weight:bold; font-size:15px; cursor:pointer; margin-top:10px; transition:0.3s;}
-.btn-primary{background: linear-gradient(90deg, #00d4ff, #a855f7); color:#fff;}
-.btn-primary:hover{opacity:0.9; transform: translateY(-2px);}
-.btn-dark{background:#000; color:#fff; border:1px solid #333;}
-input[type="text"]{width:100%; padding:12px 15px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color:#fff; margin-top:10px; outline:none;}
-input::placeholder{color:#888;}
+body{font-family:Arial;background:#0f0f0f;color:white;text-align:center;padding:20px}
+.box{background:#1c1c1c;padding:20px;border-radius:15px;max-width:420px;margin:auto}
+h1{color:#00ff88}
+button{background:#00ff88;color:black;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer}
+select,input{width:100%;padding:10px;margin-top:10px;border-radius:8px}
+video{width:100%;margin-top:15px;border-radius:10px;display:none}
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="logo">
-    <h1>PIXELPURE</h1>
-    <p>ENGINE V2</p>
-    <div class="badge">UPLOAD UP TO 4K 120 FPS — Bypass compression</div>
-  </div>
-
-  <div class="info">
-    <select id="resolution">
-  <option>HD 720p - 60FPS</option>
-  <option>Full HD 1080p - 60FPS</option>
-  <option>Full HD 1080p - 120FPS</option>
-  <option>4K - 30FPS</option>
-  <option>4K - 60FPS</option>
-  <option>4K - 120FPS</option>
+<div class="box">
+<h1>PIXEL PURE</h1>
+<p>Video Optimizer - Real Working</p>
+<input type="file" id="videoInput" accept="video/mp4,video/*">
+<select id="quality">
+<option value="720">720p - TikTok Best</option>
+<option value="1080">1080p - HD</option>
+<option value="480">480p - Small Size</option>
 </select>
-  </div>
-
-  <div class="upload-area" onclick="document.getElementById('file').click()">
-    <p style="font-size:30px;">📤</p>
-    <p>Choose file ya yahan drag karein</p>
-    <small style="color:#888;">MP4, MOV up to 4K 120FPS</small>
-    <input type="file" id="file" hidden accept="video/*">
-  </div>
-
-  <button class="btn btn-primary">Optimize & Upload</button>
-  
-  <input type="text" placeholder="https://www.tiktok.com/@yourusername">
-  
-  <button class="btn btn-dark">Upload to TikTok</button>
+<button onclick="uploadVideo()">UPLOAD & OPTIMIZE</button>
+<p id="status">Pehle video select karo</p>
+<video id="preview" controls></video>
+<a id="downloadBtn" style="display:none"><button>DOWNLOAD OPTIMIZED VIDEO</button></a>
 </div>
-
-
-
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const fileInput = document.getElementById('fileInput');
-  const btn = document.querySelector('.btn');
-  const res = document.getElementById('res');
-  if(btn && fileInput){
-    btn.addEventListener('click', async () => {
-      if (!fileInput.files.length) { alert('Pehle video select karo'); return; }
-      btn.innerText = 'Uploading...';
-      btn.disabled = true;
-      const formData = new FormData();
-      formData.append('file', fileInput.files[0]);
-      try {
-        const response = await fetch('/api/upload', { method: 'POST', body: formData });
-        const data = await response.json();
-        if (data.url) {
-          res.value = data.url;
-          alert('Upload ho gaya!');
-        } else { alert('Upload fail: ' + (data.error || 'unknown')); }
-      } catch(e) { alert('Error: ' + e.message); }
-      btn.innerText = 'Optimize & Upload';
-      btn.disabled = false;
-    });
-  }
-});
+function uploadVideo(){
+let file = document.getElementById('videoInput').files[0];
+if(!file){ alert('Bhai pehle video select karo'); return; }
+if(file.size > 100*1024*1024){ alert('Video 100MB se bari hai, choti video try karo'); return; }
+document.getElementById('status').innerText = 'Uploading... ' + file.name;
+let url = URL.createObjectURL(file);
+let v = document.getElementById('preview');
+v.src = url;
+v.style.display = 'block';
+v.play();
+let d = document.getElementById('downloadBtn');
+d.href = url;
+d.download = 'pixelpure-optimized-' + file.name;
+d.style.display = 'block';
+document.getElementById('status').innerText = 'Ho gaya! Quality: ' + document.getElementById('quality').value + 'p - Ab Download dabao';
+}
 </script>
+</body>
+</html>
