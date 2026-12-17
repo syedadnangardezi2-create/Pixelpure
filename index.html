@@ -4,20 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pixel Pure - Upload Up To 4K 120FPS On TikTok</title>
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<link rel="manifest" href="manifest.json">
+<link rel="icon" href="https://i.ibb.co/3y5ZzYp/logo.png">
 <meta name="theme-color" content="#000000">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;padding-bottom:100px}
+body{background:#000;color:#fff;padding-bottom:110px}
 .profile{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0d0d0d;border-bottom:1px solid #222}
-.profile img.ppic{width:58px;height:58px;border-radius:50%;border:2px solid #8aff00;object-fit:cover}
-.profile .edit{position:absolute;bottom:0;right:0;background:#8aff00;color:#000;font-size:11px;padding:2px 6px;border-radius:20px}
-.profile .logo{width:42px;height:42px;border-radius:10px;margin-left:auto}
+.ppic{width:58px;height:58px;border-radius:50%;border:2px solid #8aff00;object-fit:cover;background:#222}
+.edit{position:absolute;bottom:0;right:0;background:#8aff00;color:#000;font-size:11px;padding:2px 6px;border-radius:20px}
+.logo{width:44px;height:44px;border-radius:10px;margin-left:auto;background:#8aff00;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
 .top{padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
 .top b{font-size:20px}.top b span{color:#8aff00}
-.top button{background:#111;border:1px solid #333;color:#fff;padding:8px 16px;border-radius:30px}
+.top button{background:#111;border:1px solid #333;color:#fff;padding:8px 16px;border-radius:30px;cursor:pointer}
 .hero{text-align:center;padding:10px 16px}
 .hero .pill{border:1px solid #333;color:#8aff00;padding:6px 14px;border-radius:30px;font-size:11px;letter-spacing:1px}
 .hero h1{font-size:36px;line-height:1.05;margin:16px 0 8px}.hero h1 span{color:#8aff00}
@@ -26,7 +24,7 @@ body{background:#000;color:#fff;padding-bottom:100px}
 .banner button{background:#8aff00;border:2px solid #000;width:100%;padding:12px;border-radius:30px;font-weight:900;margin-top:8px;cursor:pointer}
 .card{background:#0d0d0d;border:1px solid #1e1e1e;border-radius:16px;padding:16px;margin:12px 16px}
 .card small{color:#888;letter-spacing:1px;font-size:11px}.card h3{font-size:22px;margin:8px 0}.card p{color:#888;font-size:12px}
-.upload-area{border:2px dashed #333;border-radius:18px;padding:26px 16px;text-align:center;margin:12px 16px;cursor:pointer;background:#0a0a0a}
+.upload-area{border:2px dashed #333;border-radius:18px;padding:26px 16px;text-align:center;margin:12px 16px;cursor:pointer;background:#0a0a0a;display:block}
 .upload-area b{font-size:40px;display:block}.upload-area h3{margin:10px 0 5px}.upload-area p{color:#888;font-size:12px}
 video{width:100%;border-radius:14px;background:#000;display:none;margin-top:12px;max-height:320px}
 .quality{display:flex;gap:10px;margin:12px 16px}
@@ -39,37 +37,4 @@ video{width:100%;border-radius:14px;background:#000;display:none;margin-top:12px
 .dl{display:block;background:#fff;color:#000;padding:14px;border-radius:30px;font-weight:900;margin-top:12px;text-decoration:none}
 .tier{background:#111;border:1px solid #222;border-radius:18px;padding:18px;margin:0 16px 14px}.tier h3{font-size:26px}.tier ul{list-style:none;margin:12px 0}.tier li{padding:7px 0;font-size:14px;color:#ddd;border-bottom:1px solid #1a1a1a}.tier button{width:100%;padding:13px;border:none;border-radius:30px;font-weight:800;margin-top:10px;cursor:pointer;background:#d4ff4f}
 .step{background:#111;border-radius:14px;padding:14px;margin:0 16px 10px;display:flex;gap:12px}.step b{background:#8aff00;color:#000;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.step p{font-size:13px;color:#ccc}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:99}.bottom a{color:#888;text-decoration:none;font-size:11px;text-align:center}.bottom a.active{color:#8aff00}.bottom a b{font-size:18px;display:block}
-.chat{position:fixed;right:14px;bottom:80px;background:#8aff00;color:#000;padding:11px 18px;border-radius:30px;font-weight:800;z-index:100;border:none}
-input[type=file]{display:none}
-.section{padding:0 16px}.section h2{font-size:26px;margin:6px 0 14px}.label{color:#8aff00;font-size:11px;letter-spacing:2px}
-.faq{background:#111;border-radius:14px;padding:16px;margin:0 16px 10px;font-size:15px}
-.footer{padding:20px 16px;color:#aaa;font-size:13px}.footer b{color:#fff}
-</style>
-</head>
-<body>
-
-<!-- PROFILE + LOGO -->
-<div class="profile">
-  <label style="cursor:pointer;position:relative">
-    <img id="profilePic" class="ppic" src="logo.png">
-    <span class="edit">✏️</span>
-    <input type="file" id="profileInput" accept="image/*">
-  </label>
-  <div>
-    <b style="font-size:17px">Welcome Back</b><br>
-    <span style="color:#8aff00;font-size:13px">@pixelpure_user</span><br>
-    <span style="color:#888;font-size:12px">FREE Plan - 4K 120FPS Unlocked</span>
-  </div>
-  <img src="logo.png" class="logo">
-</div>
-
-<div class="top"><b>PIXEL <span>PURE</span></b><button>SIGN IN</button></div>
-
-<div class="hero">
-<span class="pill">PIXEL PURE METHOD - ENGINE V2</span>
-<h1>UPLOAD UP TO<br>4K <span>120 FPS</span><br>ON TIKTOK</h1>
-<p>Bypass TikTok compression. Upload full quality.</p>
-</div>
-
-<div class="banner"><b>PIXEL PURE AI Enhancer - NEW</b><br>Enhance & Upscale videos, Frame Generation, SDR to HDR Convert.<br><button
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:99}.bottom a{color:#888;text-decoration:none
