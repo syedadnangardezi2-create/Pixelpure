@@ -17,13 +17,15 @@ export default async function handler(req, res) {
   form.parse(req, async (err, fields, files) => {
     if (err) return res.status(500).json({ error: 'Upload failed' });
     try {
-      const file = files.video || files.file;
+      let file = files.video || files.file;
+      if (Array.isArray(file)) file = file[0];
       const filePath = file.filepath || file.path;
 
       // RTX FURY OPTIONS - frontend se aayenge
-      const resOpt = fields.resolution?.[0] || fields.resolution || '4K';
-      const fpsOpt = fields.fps?.[0] || fields.fps || '120';
-      const quality = fields.quality?.[0] || 'best';
+      let resOpt = fields.resolution || '4K';
+      if (Array.isArray(resOpt)) resOpt = resOpt[0];
+      let fpsOpt = fields.fps || '120';
+      if (Array.isArray(fpsOpt)) fpsOpt = fpsOpt[0];
 
       // Resolution Map - 4K HD Everything
       const resMap = {
@@ -35,7 +37,7 @@ export default async function handler(req, res) {
       };
       const r = resMap[resOpt] || resMap['4K'];
 
-      // RTX FURY - Full Transformation
+      // RTX FURY - Full Transformation - FIXED: eager_async false
       const result = await cloudinary.uploader.upload(filePath, {
         resource_type: 'video',
         folder: 'pixelpure',
@@ -43,24 +45,28 @@ export default async function handler(req, res) {
           width: r.w,
           height: r.h,
           crop: 'scale',
-          fps: parseInt(fpsOpt), // 30 / 60 / 120 - sach me convert
+          fps: String(parseInt(fpsOpt)),
           video_codec: 'h264',
           audio_codec: 'aac',
-          quality: 'auto:best', // 4K HD Quality
-          bit_rate: '40m', // High Bitrate - TikTok compress na kare
-          flags: ['advanced'],
-          effect: 'sharpen:100', // Sharpness
-          color_space: 'srgb',
+          quality: 'auto:best',
+          bit_rate: '40m',
+          effect: 'sharpen:100',
         }],
-        eager_async: true,
+        eager_async: false,
       });
 
       fs.unlinkSync(filePath);
+
+      // Optimized video ka link - eager wala, original nahi
+      let finalUrl = result.secure_url;
+      if (result.eager && result.eager[0] && result.eager[0].secure_url) {
+        finalUrl = result.eager[0].secure_url;
+      }
+
       return res.status(200).json({
         success: true,
-        url: result.secure_url,
+        url: finalUrl,
         eager: result.eager,
-        original_fps: '30',
         optimized_fps: fpsOpt,
         optimized_resolution: `${r.w}x${r.h}`,
         message: `Optimized to ${resOpt} ${fpsOpt}FPS 4K HD`
