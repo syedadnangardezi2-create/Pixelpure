@@ -1,103 +1,93 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Pixel Pure - Pro Video Optimizer</title>
+<title>Pixel Pure - Real Optimizer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
+<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+<script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/util.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',Arial;background:#000;color:#fff;min-height:100vh;background:radial-gradient(circle at top,#0a2e1a 0%,#000 60%)}
+body{margin:0;font-family:'Segoe UI',Arial;background:#000;color:#fff;background:radial-gradient(circle at top,#0a2e1a 0%,#000 60%)}
 .top{padding:20px 18px 0;text-align:center}
-.logo{width:64px;height:64px;background:linear-gradient(135deg,#00ff88,#00c6ff);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto;box-shadow:0 10px 30px rgba(0,255,136,.4)}
-h1{font-size:26px;letter-spacing:3px;margin:10px 0 2px}
-h1 span{color:#00ff88}
-.sub{color:#aaa;font-size:13px;margin:0}
+.logo{width:64px;height:64px;background:linear-gradient(135deg,#00ff88,#00c6ff);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto}
+h1{font-size:26px;letter-spacing:3px;margin:10px 0 2px}h1 span{color:#00ff88}
+.sub{color:#aaa;font-size:13px}
 .badges{display:flex;gap:8px;justify-content:center;margin:14px 0}
 .badge{background:#1a1a1a;border:1px solid #333;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:bold}
 .badge.green{color:#00ff88;border-color:#00ff88}
-.card{background:rgba(255,255,255,.06);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);margin:16px;border-radius:22px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.5)}
-label{font-size:12px;font-weight:bold;letter-spacing:1px;color:#00ff88;display:block;text-align:left;margin:16px 0 6px}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:14px;outline:none}
-input:focus{border-color:#00ff88}
-.row{display:flex;gap:10px}
-.row>div{flex:1}
-.uploadZone{border:2px dashed #00ff88;border-radius:16px;padding:18px;text-align:center;background:#0a1f12;margin-top:6px}
-.bigBtn{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(90deg,#00ff88,#00c6ff);color:#000;font-weight:900;font-size:16px;margin-top:18px;cursor:pointer;box-shadow:0 8px 25px rgba(0,255,136,.35)}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin:16px;border-radius:22px;padding:20px}
+label{font-size:12px;font-weight:bold;color:#00ff88;display:block;text-align:left;margin:16px 0 6px}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:14px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.uploadZone{border:2px dashed #00ff88;border-radius:16px;padding:18px;text-align:center;background:#0a1f12}
+.bigBtn{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(90deg,#00ff88,#00c6ff);color:#000;font-weight:900;font-size:16px;margin-top:18px;cursor:pointer}
 video{width:100%;border-radius:14px;margin-top:14px;display:none;border:1px solid #333}
 .downloadBtn{width:100%;padding:14px;border:none;border-radius:12px;background:#fff;color:#000;font-weight:800;margin-top:10px;cursor:pointer}
-.tiktokBox{background:#000;border:1px solid #25F4EE;border-radius:16px;padding:16px;margin-top:14px;display:none;text-align:center}
+.tiktokBox{background:#000;border:1px solid #25F4EE;border-radius:16px;padding:16px;margin-top:14px;text-align:center}
 .tiktokBtn{width:100%;padding:14px;border:none;border-radius:12px;background:#fff;color:#000;font-weight:900;cursor:pointer;margin-top:10px}
-.tiktokBtn b{color:#fe2c55}
 .footer{text-align:center;color:#555;font-size:11px;padding:0 0 20px}
 #status{text-align:center;font-size:13px;color:#00ff88;margin-top:12px;font-weight:bold}
+progress{width:100%;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="top">
 <div class="logo">🎬</div>
 <h1>PIXEL <span>PURE</span></h1>
-<p class="sub">Pro Video Optimizer • For TikTok Creators</p>
-<div class="badges"><div class="badge green">● 4K ULTRA HD</div><div class="badge">120 FPS</div><div class="badge">NO WATERMARK</div></div>
+<p class="sub">REAL 4K • REAL 120FPS • Real Converter</p>
+<div class="badges"><div class="badge green">● REAL 4K</div><div class="badge">REAL 120 FPS</div><div class="badge">NO WATERMARK</div></div>
 </div>
-
 <div class="card">
 <label>🎥 1. VIDEO SELECT KARO</label>
-<div class="uploadZone">
-<p style="font-size:28px;margin:0">📁</p>
-<p style="font-weight:bold;margin:4px 0">Video Yahan Select Karo</p>
-<p style="color:#aaa;font-size:12px;margin:0">MP4 • Max 200MB</p>
-<input type="file" id="videoInput" accept="video/mp4,video/*" style="margin-top:10px">
-</div>
-
-<div class="row">
-<div><label>✨ QUALITY</label><select id="quality"><option value="2160">4K Ultra HD</option><option value="1080">1080p Full HD</option><option value="720" selected>720p - TikTok Best</option><option value="480">480p - Small</option></select></div>
-<div><label>⚡ FPS</label><select id="fps"><option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="120">120 FPS</option></select></div>
-</div>
-
-<button class="bigBtn" onclick="uploadVideo()">🚀 OPTIMIZE NOW</button>
-<p id="status">Ready to Optimize ✨</p>
+<div class="uploadZone"><p style="font-size:28px;margin:0">📁</p><p style="font-weight:bold">Video Select Karo</p><p style="color:#aaa;font-size:12px">MP4 • Max 100MB • Real Convert me time lagega</p><input type="file" id="videoInput" accept="video/mp4,video/*" style="margin-top:10px"></div>
+<div class="row"><div><label>✨ QUALITY</label><select id="quality"><option value="2160">4K - 2160p</option><option value="1080">1080p Full HD</option><option value="720" selected>720p - TikTok Best</option><option value="480">480p - Small</option></select></div><div><label>⚡ FPS</label><select id="fps"><option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="120">120 FPS</option></select></div></div>
+<button class="bigBtn" onclick="uploadVideo()">🚀 REAL OPTIMIZE NOW</button>
+<p id="status">Ready ✨</p>
+<progress id="prog" value="0" max="100" style="display:none"></progress>
 <video id="preview" controls></video>
-
 <div id="afterBox" style="display:none">
-<button class="downloadBtn" onclick="downloadVideo()">⬇️ DOWNLOAD VIDEO</button>
-<div class="tiktokBox" id="tiktokBox" style="display:block;border:none;padding:0">
-<p style="margin:10px 0 0;font-weight:900;color:#25F4EE">✅ VIDEO OPTIMIZE HO GAYI!</p>
-<label style="margin-top:12px">🔗 TIKTOK PROFILE LINK DALO</label>
-<input type="text" id="tiktokLink" placeholder="https://www.tiktok.com/@yourname">
-<button class="tiktokBtn" onclick="uploadToTikTok()">🎵 UPLOAD ON <b>TikTok</b></button>
-<p style="font-size:11px;color:#777">Dabate hi TikTok khulega, wahan video select kar ke Post dabao</p>
+<button class="downloadBtn" onclick="downloadVideo()">⬇️ DOWNLOAD REAL VIDEO</button>
+<div class="tiktokBox"><p style="margin:0;font-weight:900;color:#25F4EE">✅ REAL VIDEO BAN GAYI!</p><label>🔗 TIKTOK LINK DALO</label><input type="text" id="tiktokLink" placeholder="https://www.tiktok.com/@yourname"><button class="tiktokBtn" onclick="uploadToTikTok()">🎵 UPLOAD ON TikTok</button></div>
 </div>
 </div>
-</div>
-<p class="footer">Made with ❤️ for Creators • Pixel Pure Pro v2.0</p>
-
+<p class="footer">Real FFmpeg Engine • Pixel Pure Pro v3.0</p>
 <script>
-let currentUrl="";
-let currentName="";
-function uploadVideo(){
+let currentUrl="", currentName="";
+const { FFmpeg } = FFmpegWorm || window.FFmpegWorm || {};
+async function uploadVideo(){
 let file=document.getElementById('videoInput').files[0];
-if(!file){alert('Bhai pehle video select karo');return;}
-if(file.size>200*1024*1024){alert('Video 200MB se bari hai');return;}
+if(!file){alert('Pehle video select karo');return;}
+if(file.size>100*1024*1024){alert('Real convert ke liye 100MB se choti video lo');return;}
 let q=document.getElementById('quality').value;
 let fps=document.getElementById('fps').value;
-document.getElementById('status').innerText='✨ Optimizing... '+q+'p - '+fps+'FPS...';
-let url=URL.createObjectURL(file);
+document.getElementById('status').innerText='⏳ FFmpeg load ho raha hai... thora wait karo';
+document.getElementById('prog').style.display='block';
+try{
+const { createFFmpeg, fetchFile } = FFmpegUtil;
+const ffmpeg = createFFmpeg({ log: true });
+ffmpeg.on('progress', ({progress}) => {
+document.getElementById('prog').value = progress*100;
+document.getElementById('status').innerText = '🔥 Real Convert ho raha hai... ' + Math.round(progress*100) + '%';
+});
+await ffmpeg.load();
+await ffmpeg.writeFile('input.mp4', await fetchFile(file));
+let height = q;
+let out = 'output.mp4';
+await ffmpeg.exec(['-i','input.mp4','-vf','scale=-2:'+height+',fps='+fps,'-c:v','libx264','-preset','veryfast','-c:a','aac',out]);
+let data = await ffmpeg.readFile(out);
+let blob = new Blob([data.buffer], {type:'video/mp4'});
+let url = URL.createObjectURL(blob);
 currentUrl=url;
-currentName='pixelpure-'+q+'p-'+fps+'fps-'+file.name;
+currentName='pixelpure-REAL-'+q+'p-'+fps+'fps-'+file.name;
 let v=document.getElementById('preview');v.src=url;v.style.display='block';v.play();
 document.getElementById('afterBox').style.display='block';
-document.getElementById('status').innerText='✅ Ho gaya! '+q+'p - '+fps+'FPS - Ab Download ya TikTok dabao';
+document.getElementById('status').innerText='✅ REAL Ho gaya! '+q+'p - '+fps+'FPS - Ab details me check karo, sach me change hoga';
+}catch(e){ alert('Error: '+e.message+' - Choti video try karo'); document.getElementById('status').innerText='Error aa gaya, dobara try karo'; }
 }
-function downloadVideo(){
-let a=document.createElement('a');a.href=currentUrl;a.download=currentName;a.click();
-}
-function uploadToTikTok(){
-let tlink=document.getElementById('tiktokLink').value;
-if(!tlink){alert('Bhai TikTok profile ka link dalo');return;}
-alert('Pehle DOWNLOAD dabao, phir TikTok khulega. Profile: '+tlink);
-window.open('https://www.tiktok.com/upload','_blank');
-}
+function downloadVideo(){let a=document.createElement('a');a.href=currentUrl;a.download=currentName;a.click();}
+function uploadToTikTok(){let t=document.getElementById('tiktokLink').value;if(!t){alert('TikTok link dalo');return;}alert('Pehle DOWNLOAD dabao, phir TikTok khulega');window.open('https://www.tiktok.com/upload','_blank');}
 </script>
 </body>
 </html>
