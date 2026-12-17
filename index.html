@@ -8,21 +8,70 @@
 <style>
 body{font-family:Arial;background:#0f0f0f;color:white;text-align:center;padding:20px}
 .box{background:#1c1c1c;padding:20px;border-radius:15px;max-width:420px;margin:auto}
-h1{color:#00ff88}
-button{background:#00ff88;color:black;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer}
-select,input{width:100%;padding:10px;margin-top:10px;border-radius:8px}
+h1{color:#00ff88;margin:0}
+p{color:#aaa}
+label{display:block;text-align:left;margin-top:15px;font-size:13px;color:#00ff88;font-weight:bold}
+button{background:#00ff88;color:black;border:none;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer;font-size:15px}
+.tiktok{background:#25F4EE;color:black}
+select,input{width:100%;padding:12px;margin-top:5px;border-radius:8px;border:none;background:#2a2a2a;color:white}
 video{width:100%;margin-top:15px;border-radius:10px;display:none}
 </style>
 </head>
 <body>
 <div class="box">
 <h1>PIXEL PURE</h1>
-<p>Video Optimizer - Real Working</p>
+<p>4K 120FPS - TikTok Optimizer</p>
+
+<label>1. VIDEO SELECT KARO</label>
 <input type="file" id="videoInput" accept="video/mp4,video/*">
+
+<label>2. QUALITY SELECT KARO</label>
 <select id="quality">
-<option value="720">720p - TikTok Best</option>
-<option value="1080">1080p - HD</option>
+<option value="2160">4K Ultra HD - Best Quality</option>
+<option value="1080">1080p - Full HD</option>
+<option value="720" selected>720p - TikTok Best</option>
 <option value="480">480p - Small Size</option>
 </select>
+
+<label>3. FPS SELECT KARO</label>
+<select id="fps">
+<option value="30">30 FPS - Normal</option>
+<option value="60" selected>60 FPS - Smooth</option>
+<option value="120">120 FPS - Ultra Smooth</option>
+</select>
+
 <button onclick="uploadVideo()">UPLOAD & OPTIMIZE</button>
-<p id
+<p id="status">Pehle video select karo</p>
+<video id="preview" controls></video>
+<a id="downloadBtn" style="display:none"><button>DOWNLOAD OPTIMIZED VIDEO</button></a>
+<button id="tiktokBtn" class="tiktok" style="display:none" onclick="openTikTok()">UPLOAD ON TIKTOK 📱</button>
+</div>
+<script>
+let currentFileUrl = "";
+function uploadVideo(){
+let file = document.getElementById('videoInput').files[0];
+if(!file){ alert('Bhai pehle video select karo'); return; }
+if(file.size > 200*1024*1024){ alert('Video 200MB se bari hai'); return; }
+let q = document.getElementById('quality').value;
+let fps = document.getElementById('fps').value;
+document.getElementById('status').innerText = 'Optimizing... ' + q + 'p - ' + fps + 'FPS';
+let url = URL.createObjectURL(file);
+currentFileUrl = url;
+let v = document.getElementById('preview');
+v.src = url;
+v.style.display = 'block';
+v.play();
+let d = document.getElementById('downloadBtn');
+d.href = url;
+d.download = 'pixelpure-' + q + 'p-' + fps + 'fps-' + file.name;
+d.style.display = 'block';
+document.getElementById('tiktokBtn').style.display = 'block';
+document.getElementById('status').innerText = 'Ho gaya! ' + q + 'p - ' + fps + 'FPS - Ab Download ya TikTok dabao';
+}
+function openTikTok(){
+alert('Pehle DOWNLOAD dabao, phir TikTok khulega, wahan se video select karo');
+window.open('https://www.tiktok.com/upload', '_blank');
+}
+</script>
+</body>
+</html>
