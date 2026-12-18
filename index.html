@@ -21,7 +21,7 @@ function showFAQ(q,a){document.getElementById('faqQ').innerText='❓ '+q;documen
 function getPlanType(){return localStorage.getItem('pp_type')||'free';}
 function isPremium(){return getPlanType()==='premium';}
 function isBooster(){return getPlanType()==='booster';}
-function getMaxSize(){if(isPremium())return 999999;if(isBooster())return 200*1024*1024;return 100*1024*1024;}
+function getMaxSize(){if(isPremium())return 9999999999;if(isBooster())return 200*1024*1024;return 100*1024*1024;}
 function getDailyLimit(){if(isPremium())return 9999;if(isBooster())return 10;return 5;}
 function getTodayKey(){let d=new Date();return 'pp_'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function getUsed(){return parseInt(localStorage.getItem(getTodayKey())||'0');}
