@@ -46,4 +46,33 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
 window.addEventListener('appinstalled',function(){var b=document.getElementById('installBtn');var h=document.getElementById('homeInstall');if(b)b.style.display='none';if(h)h.style.display='none';});
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(r){if(r.outcome==='accepted'){alert('App is installing!');}deferredPrompt=null;});}else{alert('In Chrome, tap 3 dots > Add to Home Screen / Install App. Or Share > Add to Home Screen.');}}
 window.opt=opt;try{document.getElementById('ob').onclick=window.opt;}catch(e){}
-</script></body></html>
+<script>
+window.opt = async function(){
+  alert('OPTIMIZE DABA DIYA - AB KAAM HO RAHA HAI');
+  var inputFile = document.getElementById('file');
+  var picked = null;
+  if(inputFile && inputFile.files && inputFile.files[0]) picked = inputFile.files[0];
+  if(!picked && window.selectedFile) picked = window.selectedFile;
+  if(!picked){ alert('Please select a video first'); return; }
+  alert('File mil gayi: ' + picked.name);
+  document.getElementById('pb').style.display='block';
+  document.getElementById('ob').innerText='OPTIMIZING...';
+  try{
+    var fd = new FormData();
+    fd.append('file', picked);
+    fd.append('upload_preset', 'pixelpure_unsigned');
+    fd.append('folder', 'pixelpure');
+    var res = await fetch('https://api.cloudinary.com/v1_1/v4slipuv/video/upload', {method:'POST', body:fd});
+    var data = await res.json();
+    if(!data.secure_url) throw new Error(data.error ? data.error.message : 'Upload failed - Preset Unsigned nahi hai');
+    alert('Upload ho gaya! Ab result dikha raha hun');
+    var finalUrl = data.secure_url.replace('/upload/', '/upload/f_mp4,vc_h264,q_auto:good,fps_60,w_1920,c_scale/');
+    document.getElementById('rs').style.display='block';
+    document.getElementById('ri').innerText='Optimized: ' + picked.name;
+    var rv = document.getElementById('rv'); rv.src = finalUrl; rv.style.display='block';
+    var dl = document.getElementById('dl'); dl.href = finalUrl; dl.target='_blank';
+    document.getElementById('ob').innerText='OPTIMIZE VIDEO';
+  }catch(err){ alert('Error: ' + err.message); document.getElementById('ob').innerText='OPTIMIZE VIDEO'; }
+};
+try{ document.getElementById('ob').onclick = window.opt; }catch(e){}
+</script></script></body></html>
