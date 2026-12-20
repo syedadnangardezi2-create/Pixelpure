@@ -1,23 +1,15 @@
 {
-  "name": "PixelPure - 4K 120FPS RTX Fury",
+  "name": "PixelPure PRO",
   "short_name": "PixelPure",
-  "description": "Upload up to 4K 120FPS on TikTok - RTX Fury Engine",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#0B0B1A",
+  "theme_color": "#0B0B1A",
   "icons": [
     {
-      "src": "logo.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "logo.jpg",
+      "src": "https://cdn-icons-png.flaticon.com/512/2991/2991148.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
